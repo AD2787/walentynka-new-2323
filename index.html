@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Dla Miśki ❤️</title>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+  }
+  body {
+    background: linear-gradient(to bottom, #ffd6e0, #ffe0b2);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin: 20px 10px 10px 10px;
+  }
+  p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+  }
+
+  button {
+    font-size: 1.5em;
+    padding: 15px 30px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.2s;
+  }
+  button:hover { transform: scale(1.1); }
+
+  #no { position: absolute; }
+
+  /* animacja misia startowa */
+  #bear {
+    width: 250px;
+    height: 250px;
+    margin-bottom: 20px;
+  }
+
+  /* kontener dla animacji po kliknięciu TAK */
+  #after-yes {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2em; }
+    p { font-size: 1.2em; }
+    button { font-size: 1.2em; padding: 12px 25px; }
+    #bear { width: 180px; height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Główna zawartość -->
+<div id="main-content">
+  <lottie-player
+      id="bear"
+      src="misiowe.json"
+      background="transparent"
+      speed="1"
+      loop
+      autoplay>
+  </lottie-player>
+
+  <h1>Misia… czy zostaniesz moją Walentynką? 🥺👉👈</h1>
+
+  <button id="yes">TAK 🥰</button>
+  <button id="no">NIE 😭</button>
+</div>
+
+<!-- Ekran po kliknięciu TAK -->
+<div id="after-yes">
+  <lottie-player
+      src="animacja-tak.json"
+      background="transparent"
+      speed="1"
+      style="width: 300px; height: 300px;"
+      loop
+      autoplay>
+  </lottie-player>
+  <h1>JEEEESST!!!☺️🥰😘💖</h1>
+</div>
+
+<script>
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const main = document.getElementById("main-content");
+  const afterYes = document.getElementById("after-yes");
+
+  // Kliknięcie TAK
+  yes.addEventListener("click", () => {
+    main.style.display = "none";      // ukryj starą treść
+    afterYes.style.display = "flex";  // pokaż nową animację
+  });
+
+  // Uciekający przycisk NIE
+  no.addEventListener("mouseover", () => {
+    no.style.top = Math.random() * 80 + "vh";
+    no.style.left = Math.random() * 80 + "vw";
+  });
+</script>
+
+</body>
+</html>
